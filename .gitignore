@@ -1,0 +1,56 @@
+# Prerequisites
+*.d
+
+# Compiled Object files
+*.slo
+*.lo
+*.o
+*.obj
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Compiled Dynamic libraries
+*.so
+*.dylib
+*.dll
+
+# Fortran module files
+*.mod
+*.smod
+
+# Compiled Static libraries
+*.lai
+*.la
+*.a
+*.lib
+
+# Executables
+*.exe
+*.app
+
+# Debug/test files
+*.in
+*.out
+*.ans
+*.txt
+*.pdf
+*.bat
+*.120
+*.json
+*.sln
+*.tmp
+*.prob
+.cph/
+
+# my
+*.zip
+*.bin
+/Examination
+/tools
+/.vscode
+/test
+/note/CTF
+/pai
+.vscode
