@@ -1,3 +1,16 @@
+#include <bits/stdc++.h>
+// #include <bits/extc++.h>
+#define rep(i, a, b) for(int i = (a), stOwrh = (b); i <= stOwrh; i++)
+#define per(i, a, b) for(int i = (a), stOwrh = (b); i >= stOwrh; i--)
+using namespace std;
+// using namespace __gnu_pbds;
+using LL = long long;
+using VI = vector<int>;
+template<int siz>
+using AI = array<int, siz>;
+
+constexpr int N = 2e5 + 5;
+
 namespace MF {
     struct E {
         int v; LL w;
@@ -60,3 +73,18 @@ namespace MF {
     }
 }
 using namespace MF;
+
+signed main() {
+    ios::sync_with_stdio(0);
+    cin.tie(0); cout.tie(0);
+    
+    int n, m, s, t; cin >> n >> m >> s >> t;
+	init(n);
+	for(int i = 1, u, v, w; i <= m; i++) {
+		cin >> u >> v >> w;
+		add(u, v, w);
+	}
+	cout << work(s, t) << '\n'; 
+
+    return 0;
+}
