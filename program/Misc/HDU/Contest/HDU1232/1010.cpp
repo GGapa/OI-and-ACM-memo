@@ -5,49 +5,50 @@
 using namespace std;
 // using namespace __gnu_pbds;
 using LL = long long;
+using ULL = unsigned long long;
 using VI = vector<int>;
 template<int siz>
 using AI = array<int, siz>;
 
 constexpr int mod = 998244353;
 
-namespace pre {
-    constexpr LL qpow(LL x, LL y){
-        LL ret = 1;
-        for(; y; y >>= 1) {
-            if(y & 1) (ret = ret * x % mod);
-            (x = x * x % mod) ;
-        }
-        return ret;
-    }
-
-    constexpr LL inv(LL x) {return qpow(x, mod - 2); }
-}   
-using namespace pre;
-
 void solve() {
     int n; cin >> n;
     vector<int> A(n + 1);
     rep(i ,1, n) cin >> A[i];
 
-    vector<int> F(n + 1); 
-    vector<int> cnt(n + 1), lst(n + 1), can(n + 1);
-    int must = 1; F[must] = 1;
-    set<int> s;
+    mt19937_64 rng(114514); 
+    vector<vector<ULL>> ha(n + 1, vector<ULL>(4));
+    rep(i, 1, n) rep(j, 0, 3) ha[i][j] = rng();
 
+    vector<ULL> pre(n + 1);
+    rep(i, 1, n) pre[0] ^= ha[i][0];
+
+    vector<LL> F(n + 1);
+    F[0] = 1;
+    unordered_map<ULL, LL> sum;
+    sum[pre[0]] = F[0];
+
+    vector<VI> pos(n + 1);
+    int l = 0;
     rep(i, 1, n) {
         int x = A[i];
-        if(s.empty()) can[i] = 1;
-        cnt[x]++; can[i] += can[i - 1]; lst[x] = i;
-        if(cnt[x] != 1 && cnt[x] % 4 == 1) {
-            F[i] = F[must] * 1ll * qpow(2, can[i] - can[max(must, lst[x])]) % mod;
-            must = i;
-        }
-        if(cnt[x] % 4 == 0) s.erase(x);
-        else s.insert(x);
-    }
+        int cnt =  pos[x].size();
+        pre[i] = pre[i - 1] ^ ha[x][cnt % 4];
+        pos[x].emplace_back(i);
+        cnt = pos[x].size();
+        pre[i] ^= ha[x][cnt % 4];
 
-    cout << F[must] * 1ll * qpow(2, can[n] - can[must]) % mod << '\n';
+        if(cnt >= 5) {
+            while(l < pos[x][cnt - 5]) {
+                sum[pre[l]] = (sum[pre[l]] - F[l] + mod) % mod;
+                l++;
+            }
+        }
+        F[i] = sum[pre[i]];
+        (sum[pre[i]] += F[i]) %= mod;
+    }
+    cout << F[n] << '\n';
 }
 
 signed main() {
@@ -58,9 +59,7 @@ signed main() {
     return 0;
 }
 /*
-1
-8
-1 1 1 2 2 2 2 1
-F[i] 代表最后一个分界点插在 i-1 到 i 中的方案数是多少。
-
+为什么没有想出来：
+1. 不知道可以使用哈希来维护颜色段。
+2. 莫名其妙就不会使用 DP 来计数了
 */
